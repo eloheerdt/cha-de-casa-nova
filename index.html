@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá de Casa Nova - Raquel &amp; Vinicius</title>
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --card: #ffffff;
+      --border: #eaddd3;
+      --text: #3a332f;
+      --muted: #6e625b;
+      --brand: #8c5230;
+      --brand-light: #b67b56;
+      --brand-soft: #f5ece4;
+      --primary: #3d6b4f;
+      --primary-hover: #2f553e;
+      --warn: #92400e;
+      --warn-bg: #f9ebd2;
+      --disabled: #efeae5;
+      --disabled-text: #9b9088;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 48px;
+    }
+    .container { max-width: 580px; margin: 0 auto; }
+
+    /* Header com Foto do Casal */
+    .hero-header {
+      background: linear-gradient(180deg, #fffdfb 0%, var(--brand-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(140, 82, 48, 0.06);
+    }
+    .couple-photo-wrapper {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: #fff;
+      border: 2px solid var(--brand-light);
+      box-shadow: 0 4px 12px rgba(140, 82, 48, 0.16);
+      overflow: hidden;
+    }
+    .couple-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      color: var(--brand);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .hero-meta {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-sub {
+      margin: 8px 0 0;
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .invite-btn {
+      margin-top: 12px;
+      background: #fff;
+      color: var(--brand);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Login */
+    .card-login {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d8c8bc;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      background: #fff;
+    }
+    .field input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(140, 82, 48, 0.14);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #e7cfa8; }
+    .btn-disabled { background: var(--disabled); color: var(--disabled-text); cursor: not-allowed; }
+    .btn:disabled { opacity: 0.75; cursor: not-allowed; }
+
+    /* Barra do usuário */
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+    .user-bar button {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Filtros */
+    .controls { margin-bottom: 16px; }
+    .search-box { margin-bottom: 10px; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      background: #fff;
+      outline: none;
+    }
+    .filter-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-tab {
+      background: var(--brand-soft);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Cards */
+    .grid { display: flex; flex-direction: column; gap: 14px; }
+    .item {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+    }
+    .image-container {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      background: var(--brand-soft);
+    }
+    .item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .badge-available { background: #e3f1e8; color: var(--primary); }
+    .badge-mine { background: var(--warn-bg); color: var(--warn); }
+    .badge-taken { background: #ece7e2; color: var(--muted); }
+
+    .item-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .item-body h3 { margin: 0 0 6px; font-size: 1.06rem; }
+    .item-body p { margin: 0 0 14px; color: var(--muted); font-size: 0.89rem; line-height: 1.4; flex: 1; }
+
+    /* Modal do convite */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 51, 47, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      max-height: 88vh;
+      overflow: auto;
+      padding: 14px;
+    }
+    .modal-card img { width: 100%; border-radius: 12px; display: block; }
+
+    .hidden { display: none !important; }
+    .status-msg { text-align: center; color: var(--muted); padding: 30px 12px; }
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <div class="couple-photo-wrapper">
+        <img id="couplePhoto" class="couple-photo" src="" alt="Raquel e Vinicius" />
+      </div>
+      <div class="eyebrow">Chá de Casa Nova</div>
+      <h1>Raquel &amp; Vinicius</h1>
+      <p class="hero-meta">Domingo, 24 de janeiro · 16h</p>
+      <p class="hero-sub">
+        Escolha um item para ajudar a montar o nosso lar — sem repetir presentes.
+      </p>
+      <button id="openInviteBtn" class="invite-btn hidden" onclick="toggleInviteModal(true)">
+        Ver convite completo
+      </button>
+    </header>
+
+    <div id="loginView" class="card-login">
+      <h2 style="font-size:1.12rem; margin:0 0 16px; text-align:center; color:var(--brand);">
+        Identifique-se para ver a lista
+      </h2>
+      <div class="field">
+        <label for="nameInput">Seu nome ou apelido</label>
+        <input id="nameInput" type="text" placeholder="Ex.: Ana Paula" />
+      </div>
+      <div class="field">
+        <label for="phoneInput">Seu WhatsApp (com DDD)</label>
+        <input id="phoneInput" type="tel" placeholder="Ex.: (47) 99999-9999" />
+      </div>
+      <button class="btn btn-primary" onclick="enterApp()">Entrar e ver presentes</button>
+      <p style="font-size:0.78rem; color:var(--muted); text-align:center; margin:13px 0 0;">
+        Usamos seu número apenas para você poder trocar sua escolha depois. Ninguém mais vê o que você escolheu.
+      </p>
+    </div>
+
+    <div id="appView" class="hidden">
+      <div class="user-bar">
+        <span id="userLabel"></span>
+        <button onclick="logout()">Trocar número</button>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="Buscar presente..." oninput="renderGifts()" />
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" id="tab-all" onclick="setFilter('all')">Todos (<span id="count-all">0</span>)</button>
+          <button class="filter-tab" id="tab-avail" onclick="setFilter('avail')">Disponíveis (<span id="count-avail">0</span>)</button>
+          <button class="filter-tab" id="tab-mine" onclick="setFilter('mine')">Meus Escolhidos (<span id="count-mine">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="loading" class="status-msg">Carregando presentes...</div>
+      <div id="giftGrid" class="grid"></div>
+    </div>
+  </div>
+
+  <div id="inviteModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleInviteModal(false)">
+    <div class="modal-card">
+      <img id="inviteModalImg" src="" alt="Convite Chá de Casa Nova" />
+      <button class="btn btn-primary" style="margin-top:12px;" onclick="toggleInviteModal(false)">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyRf-xyOhPYhoiQFU41f2Kf0Whr0oDNRYxhyRMOaF29qh9oIg0XfXCaO6-4plFDH3Jj9w/exec';
+
+    // Fallbacks caso não venham por ?foto=... nem pela aba Config do Sheets
+    const DEFAULT_COUPLE_PHOTO = 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=400&auto=format&fit=crop';
+    const DEFAULT_GIFT_PLACEHOLDER = 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=400&auto=format&fit=crop';
+
+    let user = JSON.parse(localStorage.getItem('gift_user') || 'null');
+    let allGifts = [];
+    let currentFilter = 'all';
+    let sheetConfig = {};
+
+    function normalizePhone(p) {
+      return String(p || '').replace(/\D/g, '');
+    }
+
+    function resolveImageUrl(urlOrId, fallback = '') {
+      const raw = String(urlOrId || '').trim();
+      if (!raw) return fallback;
+      const driveMatch = raw.match(/[-\w]{25,}/);
+      if ((raw.includes('drive.google.com') || /^[-\w]{25,}$/.test(raw)) && driveMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[0]}`;
+      }
+      return raw;
+    }
+
+    function applyHeaderImages() {
+      const params = new URLSearchParams(window.location.search);
+      const paramPhoto = params.get('foto');
+      const paramInvite = params.get('convite');
+
+      const coupleSrc = resolveImageUrl(
+        paramPhoto || sheetConfig.couplePhoto,
+        DEFAULT_COUPLE_PHOTO
+      );
+      document.getElementById('couplePhoto').src = coupleSrc;
+
+      const inviteSrc = resolveImageUrl(paramInvite || sheetConfig.inviteUrl, '');
+      const openBtn = document.getElementById('openInviteBtn');
+      if (inviteSrc) {
+        document.getElementById('inviteModalImg').src = inviteSrc;
+        openBtn.classList.remove('hidden');
+      } else {
+        openBtn.classList.add('hidden');
+      }
+    }
+
+    function toggleInviteModal(show) {
+      document.getElementById('inviteModal').classList.toggle('hidden', !show);
+    }
+
+    function init() {
+      applyHeaderImages();
+      if (user && user.phone) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+        document.getElementById('userLabel').textContent = `Olá, ${user.name}`;
+        loadGifts();
+      }
+    }
+
+    function enterApp() {
+      const name = document.getElementById('nameInput').value.trim();
+      const phone = normalizePhone(document.getElementById('phoneInput').value);
+
+      if (!name) return alert('Por favor, digite seu nome ou apelido.');
+      if (phone.length < 10) return alert('Informe seu WhatsApp com DDD (mínimo 10 dígitos).');
+
+      user = { name, phone };
+      localStorage.setItem('gift_user', JSON.stringify(user));
+      init();
+    }
+
+    function logout() {
+      localStorage.removeItem('gift_user');
+      user = null;
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    async function loadGifts() {
+      const loading = document.getElementById('loading');
+      const grid = document.getElementById('giftGrid');
+      loading.classList.remove('hidden');
+      loading.textContent = 'Carregando presentes...';
+      grid.innerHTML = '';
+
+      try {
+        const res = await fetch(`${API_URL}?phone=${encodeURIComponent(user.phone)}`);
+        const data = await res.json();
+        loading.classList.add('hidden');
+
+        if (!data.ok) {
+          loading.classList.remove('hidden');
+          loading.textContent = data.error || 'Erro ao carregar a lista.';
+          return;
+        }
+
+        sheetConfig = data.config || {};
+        applyHeaderImages();
+
+        allGifts = data.items || [];
+        updateCounts();
+        renderGifts();
+      } catch (err) {
+        loading.textContent = 'Erro de conexão. Tente recarregar a página.';
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById('count-all').textContent = allGifts.length;
+      document.getElementById('count-avail').textContent = allGifts.filter(g => g.status === 'disponivel').length;
+      document.getElementById('count-mine').textContent = allGifts.filter(g => g.isMine).length;
+    }
+
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(`tab-${filterType}`).classList.add('active');
+      renderGifts();
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById('giftGrid');
+      grid.innerHTML = '';
+
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = allGifts.filter(item => {
+        const matchSearch =
+          item.nome.toLowerCase().includes(searchTerm) ||
+          item.descricao.toLowerCase().includes(searchTerm);
+        if (!matchSearch) return false;
+        if (currentFilter === 'avail') return item.status === 'disponivel';
+        if (currentFilter === 'mine') return item.isMine;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="status-msg">Nenhum presente encontrado.</div>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item';
+
+        let badge = '';
+        let btnHtml = '';
+
+        if (item.status === 'disponivel') {
+          badge = `<span class="badge badge-available">Disponível</span>`;
+          btnHtml = `<button class="btn btn-primary" id="btn-${item.id}" onclick="updateGift('${item.id}', 'escolher')">Quero dar este</button>`;
+        } else if (item.isMine) {
+          badge = `<span class="badge badge-mine">Escolhido por você</span>`;
+          btnHtml = `<button class="btn btn-warn" id="btn-${item.id}" onclick="updateGift('${item.id}', 'desmarcar')">Desmarcar / Trocar</button>`;
+        } else {
+          badge = `<span class="badge badge-taken">Já escolhido</span>`;
+          btnHtml = `<button class="btn btn-disabled" disabled>Já escolhido</button>`;
+        }
+
+        const imgSrc = resolveImageUrl(item.fotoUrl, DEFAULT_GIFT_PLACEHOLDER);
+
+        card.innerHTML = `
+          <div class="image-container">
+            <img src="${imgSrc}" alt="${item.nome}" loading="lazy" />
+            ${badge}
+          </div>
+          <div class="item-body">
+            <h3>${item.nome}</h3>
+            <p>${item.descricao || 'Sem descrição adicional.'}</p>
+            ${btnHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function updateGift(id, action) {
+      const msg = action === 'escolher'
+        ? 'Confirmar que você vai dar este presente?'
+        : 'Deseja desmarcar este presente para escolher outro?';
+      if (!confirm(msg)) return;
+
+      const btn = document.getElementById(`btn-${id}`);
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Salvando...`;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            id,
+            action,
+            phone: user.phone,
+            name: user.name
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) alert(data.error || 'Não foi possível concluir.');
+        await loadGifts();
+      } catch (err) {
+        alert('Erro de conexão. Tente novamente.');
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
