@@ -202,23 +202,27 @@
     }
 
     /* Cards */
-    .grid { display: flex; flex-direction: column; gap: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
     .item {
       background: var(--card);
-      border-radius: var(--radius);
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
       display: flex;
       flex-direction: column;
     }
     .image-container {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;       /* moldura padrão proporcional */
-      background: #ffffff;       /* fundo limpo (combina com fotos de loja) */
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: 12px;             /* respiro para a foto não colar nas bordas */
+      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -228,26 +232,46 @@
       max-height: 100%;
       width: auto;
       height: auto;
-      object-fit: contain;       /* garante a foto 100% inteira, sem cortar */
+      object-fit: contain;
       display: block;
     }
     .badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      font-size: 0.75rem;
+      top: 8px;
+      left: 8px;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 3px 7px;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
     .badge-available { background: #e3f1e8; color: var(--primary); }
     .badge-mine { background: var(--warn-bg); color: var(--warn); }
     .badge-taken { background: #ece7e2; color: var(--muted); }
 
-    .item-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-    .item-body h3 { margin: 0 0 6px; font-size: 1.06rem; }
-    .item-body p { margin: 0 0 14px; color: var(--muted); font-size: 0.89rem; line-height: 1.4; flex: 1; }
+    .item-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .item-body h3 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      line-height: 1.25;
+    }
+    .item-body p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      flex: 1;
+    }
+    .item-body .btn {
+      padding: 9px 8px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
 
     /* Modal do convite */
     .modal-backdrop {
