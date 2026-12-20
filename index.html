@@ -206,21 +206,22 @@
     .image-container {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #ffffff;
+      height: 132px;               /* tamanho fixo uniforme na grade */
+      background: #f5ece4;
       border-bottom: 1px solid var(--border);
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 0;                  /* sem borda interna para preencher tudo */
+      overflow: hidden;
+      display: block;
       cursor: zoom-in;
     }
+
     .item img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;           /* preenche toda a moldura; corta excessos */
+      object-position: center;     /* centraliza o corte */
       display: block;
     }
     .zoom-hint {
